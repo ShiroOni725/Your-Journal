@@ -1,0 +1,175 @@
+/* ================================================================
+   WISHLIST PAGE
+   ================================================================ */
+
+/* ---- Progress Card ---- */
+.wishlist-progress-card {
+    background: white;
+    border-radius: var(--r-xl);
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-xs);
+    border: 1px solid rgba(0,0,0,0.04);
+}
+
+.wp-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.wp-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--n-500);
+}
+
+.wp-fraction {
+    font-size: 13px;
+    color: var(--n-400);
+    font-weight: 500;
+}
+
+.wp-fraction span { color: var(--brand-500); font-weight: 700; }
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--n-100);
+    border-radius: var(--r-full);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--g-brand);
+    border-radius: var(--r-full);
+    transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+/* ---- Wishlist Grid ---- */
+.wishlist-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+/* ---- Wish Card ---- */
+.wish-card {
+    background: white;
+    border-radius: var(--r-xl);
+    padding: 24px;
+    box-shadow: var(--shadow-xs);
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: var(--t-normal);
+    animation: cardIn 0.3s var(--ease-spring) both;
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+.wish-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+}
+
+.wish-card.completed {
+    background: linear-gradient(135deg, #f0fdf4, white);
+    border-color: rgba(134,239,172,0.3);
+}
+
+.wish-header { margin-bottom: 14px; }
+
+.wish-category-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--brand-50);
+    color: var(--brand-600);
+    border: 1px solid var(--brand-100);
+    border-radius: var(--r-full);
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.wish-title {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    color: var(--n-900);
+    margin-bottom: 8px;
+    line-height: 1.3;
+    letter-spacing: -0.2px;
+}
+
+.wish-card.completed .wish-title {
+    text-decoration: line-through;
+    color: var(--n-400);
+}
+
+.wish-details {
+    font-size: 14px;
+    color: var(--n-400);
+    line-height: 1.65;
+    margin-bottom: 20px;
+}
+
+.wish-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+}
+
+/* JS renders .complete-btn and .delete-btn */
+.complete-btn {
+    background: none;
+    border: 1.5px solid var(--n-200);
+    border-radius: var(--r-full);
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: var(--t-fast);
+    color: var(--n-500);
+    letter-spacing: 0.02em;
+}
+
+.complete-btn:hover, .complete-btn.completed {
+    border-color: #86efac;
+    color: #16a34a;
+    background: #f0fdf4;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0.35;
+    transition: var(--t-fast);
+    padding: 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+}
+
+.delete-btn:hover { opacity: 1; background: #fff0f0; }
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 600px) {
+    .wishlist-container { grid-template-columns: 1fr; }
+    .wishlist-progress-card { padding: 20px; }
+}
